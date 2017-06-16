@@ -3,17 +3,17 @@ This is a design for the completed software.  The current implementation may not
 # End User Configuration
 
 ## Webhooks
-    An administrator for a repository can set up webhooks for the repository.  Supported webhooks will be:
-        Push
-        Release
-    A web server will receive the JSON payload from the webhook and download and scan the repository in response.
+An administrator for a repository can set up webhooks for the repository.  Supported webhooks will be:
+Push
+Release
+A web server will receive the JSON payload from the webhook and download and scan the repository in response.
 
 ## Configuration File
-    The user will have a YAML configuration file in the repository they want to scan.  This configuration file will have options:
-    Output SPDX File Name
-    Which scanner to use
-    Merge or replace SPDX files when webhook is triggered
-    Output in tag-value or rdf format
+The user will have a YAML configuration file in the repository they want to scan.  This configuration file will have options:
+Output SPDX File Name
+Which scanner to use
+Merge or replace SPDX files when webhook is triggered
+Output in tag-value or rdf format
 
 # Scanner Integration
    SPDX GitHub calls a scanner using a subprocess.  The scanner must also be installed locally.  It can be configured to use the scanner of the user's preference.
