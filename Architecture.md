@@ -1,7 +1,25 @@
-One or more scanners are installed locally on the same machine as SPDX GitHub.  It is planned that SPDX GitHub will be able to use multiple scanners (choice is made in the configuration file), but right now the scanner choice is hardcoded.
- 
-SPDX GitHub uses a ZIP url to download a repository from GitHub.  Then it unzips the zip file and runs its scan, outputting a local SPDX document.  In the future it will attempt to push the SPDX document to the GitHub repository.
- 
-On GitHub, an administrator can set up a webhook that will be triggered when a push is made.  If SPDX GitHub is running on a server that is exposed to the internet, it can receive the webhook notification and run a new scan.  Right now the new scan replaces the old SPDX document, but it is planned that the documents will be merged.
- 
-There is a configuration file stored on the repository to be scanned.  This file has options such as the name of the output SPDX file.  It is obtained when SPDX GitHub downloads the repo and unzips it.
+This is a design for the completed software.  The current implementation may not have all features or may be implemented differently in some areas.
+
+# End User Configuration
+
+## Webhooks
+    An administrator for a repository can set up webhooks for the repository.  Supported webhooks will be:
+        Push
+        Release
+    A web server will receive the JSON payload from the webhook and download and scan the repository in response.
+
+## Configuration File
+    The user will have a YAML configuration file in the repository they want to scan.  This configuration file will have options:
+    Output SPDX File Name
+    Which scanner to use
+    Merge or replace SPDX files when webhook is triggered
+    Output in tag-value or rdf format
+
+# Scanner Integration
+   SPDX GitHub calls a scanner using a subprocess.  The scanner must also be installed locally.  It can be configured to use the scanner of the user's preference.
+
+# Internal Architecture
+   SPDX GitHub uses a ZIP url to download a repository from GitHub.  Then it unzips the zip file and runs its scan, outputting a local temporary SPDX document.  Then it checks the repository for already existing SPDX documents, as well as any local storage it might have for the repository.  If an SPDX document already exists for the repository and if the configuration file option asks for a merge, it will examine both output files section by section.  If a section does not match, it uses the section from the old version because it assumes that the changes were made by a developer.  It then creates the completed SPDX document.
+    After that it attempts to use the GitHub API to push the SPDX document to the repository.  If that fails, it stores the document locally.
+
+# REST API
