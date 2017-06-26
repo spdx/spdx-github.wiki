@@ -5,3 +5,4 @@
 3.  A user without commit rights can use spdx-github to create or update an SPDX document, but it must be triggered by something other than a webhook.  This user cannot use the configuration file, so options will either be defaults or be chosen through some other interface.  There could be a pull request to update the document in the repository itself, or the user may wish to use the document for their own purposes (such as determining repository health).
 
 [A repository administrator sets up webhooks to automatically update](https://github.com/spdx/spdx-github/wiki/Webhook-Use-Case)
+[A committer made a commit and wants to update the SPDX document, but webhooks are not set up](https://github.com/spdx/spdx-github/wiki/Committer-Updating-SPDX-Document-Use-Case)
