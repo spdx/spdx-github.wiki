@@ -11,6 +11,7 @@
 		1. To have the most up-to-date SPDX document available
 5. Preconditions:
 	1.  The administrator has set up a webhook for this repository
+        2.  A user with commit rights has set up a configuration file for the repository
 6. Main success scenario:
 	1. The SPDX document is automatically updated when a commit or release occurs
 7. Failed end conditions:
