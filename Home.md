@@ -1,14 +1,14 @@
-#Table of Contents:
+# Table of Contents:
 
-##Architecture page:
+## Architecture page:
 
 [Architecture](https://github.com/spdx/spdx-github/wiki/Architecture)
 
-##Use case overview page:
+## Use case overview page:
 
 [Use case overview](https://github.com/spdx/spdx-github/wiki/Use-Cases)
 
-###Use case subsection pages:
+### Use case subsection pages:
 
 1.  [A repository administrator sets up webhooks to automatically update.](https://github.com/spdx/spdx-github/wiki/Webhook-Use-Case)
 
