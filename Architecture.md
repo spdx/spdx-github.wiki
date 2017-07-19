@@ -43,35 +43,38 @@ There would be a post request with data similar to this:
     "request_type": "new_scan_request"
     }
 
-There would be a response similar to this:
+There would be a response similar to this, including a unique ID for the scan:
 
     {
     "status": "in-progress"
+    "id": "1234"
     }
 
-After some time, SPDX-GitHub will check up on the scan's progress:
+After some time, SPDX-GitHub will check up on the scan's progress, posting to a check-in url rather than the new-scan one:
 
     {
-    "url": "www.github.com/example/example.zip",
+    "id": "1234",
     "request_type": "status_update"
     }
 
 There would be a response similar to this:
 
     {
+    "id": "1234"
     "status": "in-progress"
     }
 
 Then the scan is completed.  SPDX-GitHub sends the same request for an update:
 
     {
-    "url": "www.github.com/example/example.zip",
+    "id": "1234",
     "request_type": "status_update"
     }
 
 The response is:
 
     {
+    "id": "1234"
     "status": "completed",
     "download-url": "www.example.com/file_location"
     }
@@ -111,3 +114,6 @@ The status is:
     {
     "status": "scanner_not_available"
     }
+
+There will be a similar error response for each field if it is not valid in some way.
+url and request_type are required.  Scanner, filename, and output_format have default values.
