@@ -34,62 +34,62 @@ One aspect I am not sure of is how long for SPDX-GitHub to wait before trying to
 
 Potential/Example format for a successful scan:
 There would be a post request with data similar to this:
-{
-"url": "www.github.com/example/example.zip",
-"scanner": "ScanCode",
-"filename": "file.spdx",
-"output_format": "tag_value",
-"request_type": "new_scan_request"
-}
+    {
+    "url": "www.github.com/example/example.zip",
+    "scanner": "ScanCode",
+    "filename": "file.spdx",
+    "output_format": "tag_value",
+    "request_type": "new_scan_request"
+    }
 There would be a response similar to this:
-{
-"status": "in-progress"
-}
+    {
+    "status": "in-progress"
+    }
 After some time, SPDX-GitHub will check up on the scan's progress:
-{
-"url": "www.github.com/example/example.zip",
-"request_type": "status_update"
-}
+    {
+    "url": "www.github.com/example/example.zip",
+    "request_type": "status_update"
+    }
 There would be a response similar to this:
-{
-"status": "in-progress"
-}
+    {
+    "status": "in-progress"
+    }
 Then the scan is completed.  SPDX-GitHub sends the same request for an update:
- {
-"url": "www.github.com/example/example.zip",
-"request_type": "status_update"
-}
+    {
+    "url": "www.github.com/example/example.zip",
+    "request_type": "status_update"
+    }
 The response is:
-{
-"status": "completed",
-"download-url": "www.example.com/file_location"
-}
+    {
+    "status": "completed",
+    "download-url": "www.example.com/file_location"
+    }
 
 I'm not sure if that would work and I haven't tried implementing it yet.  Other than repeated requests, another option might be for the machine with the scanner to post back to SPDX-GitHub once the scan is complete, or for the user to start the download process manually after receiving a scan completed email.
 
 Here is an example failed request (user provided a bad url):
 The request is:
-{
-"url": "bad_url",
-"scanner": "ScanCode",
-"filename": "file.spdx",
-"output_format": "tag_value",
-"request_type": "new_scan_request"
-}
+    {
+    "url": "bad_url",
+    "scanner": "ScanCode",
+    "filename": "file.spdx",
+    "output_format": "tag_value",
+    "request_type": "new_scan_request"
+    }
 The status is:
-{
-"status": "bad_url"
-}
+    {
+    "status": "bad_url"
+    }
 Another failed request (User asked for a scanner that does not exist on the remote machine):
 The request is:
-{
-"url": "www.github.com/example/example.zip",
-"scanner": "Bad_Scanner",
-"filename": "file.spdx",
-"output_format": "tag_value",
-"request_type": "new_scan_request"
-}
+    {
+    "url": "www.github.com/example/example.zip",
+    "scanner": "Bad_Scanner",
+    "filename": "file.spdx",
+    "output_format": "tag_value",
+    "request_type": "new_scan_request"
+    }
 The status is:
-{
-"status": "scanner_not_available"
-}
+    {
+    "status": "scanner_not_available"
+    }
