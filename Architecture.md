@@ -117,3 +117,7 @@ The status is:
 
 There will be a similar error response for each field if it is not valid in some way.
 url and request_type are required.  Scanner, filename, and output_format have default values.
+
+Possible speed improvement from Uday:
+Preserve the file that will be downloaded and scanned on the remote machine.
+Hash the file, save the hash SHA1, scan the results and delete the file. This would produce results faster based on the hash.
