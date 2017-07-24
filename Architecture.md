@@ -23,8 +23,9 @@ Output in tag-value or rdf format
     After that it attempts to use the GitHub API to push the SPDX document to the repository.  If that fails, it stores the document locally.
 
 # REST API
+## Transaction FLow
 1. SPDX-GitHub receives a webhook notification.
-2.  SPDX-GitHub has a setting telling it where scans ought to be run.  The scanner is on a different machine, so SPDX-GitHub makes an API call based on its settings for a scan.
+2.  SPDX-GitHub has a configuration setting telling it which scanner and where scans ought to be run.  The scanner may be on a different machine, so SPDX-GitHub makes an API call based on its settings for a scan.
 3.  The remote machine responds with JSON, which includes the url to download the SPDX file.
 4.  The remote machine downloads the zip file.  The file is unzipped if necessary and scanned based on API options. An SPDX file is created.
 5.  The scan may take a long time if the repo to scan is quite large.
