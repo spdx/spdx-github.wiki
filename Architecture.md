@@ -65,44 +65,20 @@ The response is:
 
 Now that the scan is complete, the file may be downloaded.  The download url is also provided through the environment file since there could be multiple instances.  The download is initiated with a get request to the url appended with /id.spdx, and will download the document (id is again the same id that was given in an earlier json response)
 
-
-UNDER CONSTRUCTION (failed requests)
-Here is an example failed request (user provided a bad url):
-The request is:
-
-    {
-    "url": "bad_url",
-    "scanner": "ScanCode",
-    "filename": "file.spdx",
-    "output_format": "tag_value",
-    "request_type": "new_scan_request"
-    }
-
-The status is:
-
-    {
-    "status": "bad_url"
-    }
-
-Another failed request (User asked for a scanner that does not exist on the remote machine):
-The request is:
+Here is an example failed request (the scan was not able to be completed):
+A post is made to /StartScan with the URL for the zip file:
 
     {
     "url": "www.github.com/example/example.zip",
-    "scanner": "Bad_Scanner",
-    "filename": "file.spdx",
-    "output_format": "tag_value",
-    "request_type": "new_scan_request"
     }
 
 The status is:
 
     {
-    "status": "scanner_not_available"
+    "status": "scan-failed"
     }
 
-There will be a similar error response for each field if it is not valid in some way.
-url and request_type are required.  Scanner, filename, and output_format have default values.
+An example of how failure could occur: the user specified in the configuration file to use a scanner that is not yet implemented.
 
 Possible speed improvement from Uday:
 Preserve the file that will be downloaded and scanned on the remote machine.
