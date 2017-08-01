@@ -80,7 +80,7 @@ The status is:
 
 An example of how failure could occur: the user specified in the configuration file to use a scanner that is not yet implemented.
 
-The configuration file specifies which scanner will be used.  The environment file specifies the location for each individual scanner scanner, whether it be 'local' or a remote url.  SPDX-GitHub first checks the configuration file to see which scanner is desired, then the environment file to find out if the scanner is stored on the same machine or a remote one.  Then it either makes an API call or runs the scan on its own machine, as appropriate.
+The configuration file specifies which scanner will be used.  The environment file specifies the location for each individual scanner, whether it be 'local' or a remote url.  SPDX-GitHub first checks the configuration file to see which scanner is desired, then the environment file to find out if the scanner is stored on the same machine or a remote one.  Then it either makes an API call or runs the scan on its own machine, as appropriate.
 
 Possible speed improvement from Uday:
 Preserve the file that will be downloaded and scanned on the remote machine.
