@@ -26,62 +26,47 @@ Output in tag-value or rdf format
 ## Transaction FLow
 1. SPDX-GitHub receives a webhook notification.
 2.  SPDX-GitHub has a configuration setting telling it which scanner and where scans ought to be run.  The scanner may be on a different machine, so SPDX-GitHub makes an API call based on its settings for a scan.
-3.  The remote machine responds with JSON, which includes the url to download the SPDX file.
+3.  The remote machine responds with JSON, which includes the unique id to use for constructing future requests about this particular scan.
 4.  The remote machine downloads the zip file.  The file is unzipped if necessary and scanned based on API options. An SPDX file is created.
 5.  The scan may take a long time if the repo to scan is quite large.
-6.  SPDX-GitHub downloads the new SPDX file and creates the pull request.
+6.  SPDX-GitHub downloads the new SPDX file.  The remote machine takes care of the pull request.
 
-One aspect I am not sure of is how long for SPDX-GitHub to wait before trying to download the file, since the end time is not known at the time it receives the JSON response.  Should SPDX-GitHub send occasional requests to the server (say, every 5 minutes) and get back status updates, then download once the status is completed?
+The url location of the API is stored in the environment file, since there may be multiple instances of the API.  Thus the following only specifies what is appended to the end of the url, like this: /End
 
-Potential/Example format for a successful scan:
-There would be a post request with data similar to this:
+Format for a successful scan:
+A post is made to /StartScan with the URL for the zip file:
 
     {
     "url": "www.github.com/example/example.zip",
-    "scanner": "ScanCode",
-    "filename": "file.spdx",
-    "output_format": "tag_value",
-    "request_type": "new_scan_request"
     }
 
-There would be a response similar to this, including a unique ID for the scan:
+This is the response:
 
     {
-    "status": "in-progress"
+    "status": "starting-scan"
     "id": "1234"
     }
 
-After some time, SPDX-GitHub will check up on the scan's progress, posting to a check-in url rather than the new-scan one:
+After some time, SPDX-GitHub will check up on the scan's progress, sending a get request to /TaskStatus/id where id is what it was given back from the previous response.
+
+There is a response similar to this:
 
     {
-    "id": "1234",
-    "request_type": "status_update"
-    }
-
-There would be a response similar to this:
-
-    {
-    "id": "1234"
     "status": "in-progress"
     }
 
-Then the scan is completed.  SPDX-GitHub sends the same request for an update:
-
-    {
-    "id": "1234",
-    "request_type": "status_update"
-    }
+This means that the scan is still not complete.  The client must wait and try again.  This time the scan has been completed.  SPDX-GitHub sends the same get request for an update.
 
 The response is:
 
     {
-    "id": "1234"
-    "status": "completed",
-    "download-url": "www.example.com/file_location"
+    "status": "complete",
     }
 
-I'm not sure if that would work and I haven't tried implementing it yet.  Other than repeated requests, another option might be for the machine with the scanner to post back to SPDX-GitHub once the scan is complete, or for the user to start the download process manually after receiving a scan completed email.
+Now that the scan is complete, the file may be downloaded.  The download url is also provided through the environment file since there could be multiple instances.  The download is initiated with a get request to the url appended with /id.spdx, and will download the document (id is again the same id that was given in an earlier json response)
 
+
+UNDER CONSTRUCTION (failed requests)
 Here is an example failed request (user provided a bad url):
 The request is:
 
