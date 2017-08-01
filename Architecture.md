@@ -23,7 +23,7 @@ Output in tag-value or rdf format
     After that it attempts to use the GitHub API to push the SPDX document to the repository.  If that fails, it stores the document locally.
 
 # REST API
-## Transaction FLow
+## Transaction Flow
 1. SPDX-GitHub receives a webhook notification.
 2.  SPDX-GitHub has a configuration setting telling it which scanner and where scans ought to be run.  The scanner may be on a different machine, so SPDX-GitHub makes an API call based on its settings for a scan.
 3.  The remote machine responds with JSON, which includes the unique id to use for constructing future requests about this particular scan.
@@ -79,6 +79,8 @@ The status is:
     }
 
 An example of how failure could occur: the user specified in the configuration file to use a scanner that is not yet implemented.
+
+The configuration file specifies which scanner will be used.  The environment file specifies the location for each individual scanner scanner, whether it be 'local' or a remote url.  SPDX-GitHub first checks the configuration file to see which scanner is desired, then the environment file to find out if the scanner is stored on the same machine or a remote one.  Then it either makes an API call or runs the scan on its own machine, as appropriate.
 
 Possible speed improvement from Uday:
 Preserve the file that will be downloaded and scanned on the remote machine.
