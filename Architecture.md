@@ -68,7 +68,7 @@ This means that the scan is still not complete.  The client must wait and try ag
 The response is:
 
     {
-    "status": "complete",
+    "status": "complete"
     }
 
 Now that the scan is complete, the file may be downloaded.  The download url is also provided through the environment file since there could be multiple instances.  The download is initiated with a get request to the url appended with /id.spdx, and will download the document (id is again the same id that was given in an earlier json response)
