@@ -4,6 +4,9 @@
 
 [Architecture](https://github.com/spdx/spdx-github/wiki/Architecture)
 
+## Adding a scanner:
+[Add a new scanner to spdx-github](https://github.com/spdx/spdx-github/wiki/Adding-a-New-Scanner-to-spdx-github)
+
 ## Use case overview page:
 
 [Use case overview](https://github.com/spdx/spdx-github/wiki/Use-Cases)
