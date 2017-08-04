@@ -32,6 +32,7 @@ Output in tag-value or rdf format
 6.  SPDX-GitHub downloads the new SPDX file.  The remote machine takes care of the pull request.
 
 ##How it works
+
 SPDX-GitHub includes a web API server and a web API client.  When SPDX-GitHub receives a request for a scan, for example due to a web hook update, it will look in the configuration file to determine which scanner is desired.  After that it will look for that scanner in the environment file, which will either specify that the scanner is available 'local' on the same machine or else give a remote URL for the web API for a machine with that scanner.
 
 If it is remote, the SPDX-GitHub will call the web API client, which will make a post request to the web API server on a different machine, providing the url of a zip file for the repository to scan.  The remote machine will then download and scan the specified repository.  If there is a pull request to be made, the remote machine will make it.  The remote machine will also make the new SPDX file available for download.
@@ -39,6 +40,7 @@ If it is remote, the SPDX-GitHub will call the web API client, which will make a
 The web API client will send a get request for an update every 5 minutes.  Once it receives the notification from the API server that the scan was completed, it will download the new SPDX file and save it locally.
 
 ##Example requests and responses
+
 Format for a successful scan:
 A post is made to /StartScan with the URL for the zip file:
 
