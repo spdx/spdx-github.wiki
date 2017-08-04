@@ -1,6 +1,6 @@
 A scanner can interface with spdx-github through the web API without having spdx-github installed on the server.  The following will allow it to interface with spdx-github:
 
-1.  The scanner's server follows the JSON request and response format described [here](https://github.com/spdx/spdx-github/wiki/Architecture#example-requests-and-responses)
+1.  The scanner is on a web server that follows the JSON request and response format described [here](https://github.com/spdx/spdx-github/wiki/Architecture#example-requests-and-responses)
 
 2.  After creating the spdx file, the server serves it as file entitled id.spdx (where id is a variable identifier that is provided to the client by the server as described in the Web API above)
 
