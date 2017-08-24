@@ -18,3 +18,5 @@ The addition of SPDX-Document merge software which will be part of the spdx-tool
 This is the repository for this Google Summer of Code Project: https://github.com/spdx/spdx-github/
 
 This is the Readme with instructions on how to install and use SPDX-GitHub: https://github.com/spdx/spdx-github/blob/master/README.md
+
+These are the commits I have made for this Google Summer of Code Project: https://github.com/spdx/spdx-github/commits/master?author=abuhman
