@@ -1,3 +1,5 @@
+## Project Description:
+
 This project for Google Summer of Code 2017 was to make SPDX-GitHub, which is an application that interfaces between SPDX and GitHub.
 
 SPDX documents describe the licenses for an open source project.  Prior to this project, scanners existed that could be used from the command line to scan a directory and discover licenses, then format them into an SPDX document.  This project automates the creation of these documents.
@@ -10,12 +12,13 @@ The settings for SPDX-GitHub include allowing the user to choose whether or not 
 
 The primary scanner used by SPDX-GitHub is ScanCode.  Support has also been added for DoSOCSv2.  Further scanners can be added to SPDX-GitHub either through small changes to the source code and environment file, or by using the Web API to interface with SPDX-GitHub rather than changing SPDX-GitHub itself.  
 
-Outstanding issues: 
+## Outstanding Issues: 
 
 The addition of SPDX-document-specific merge software which will be part of the spdx-tools repository (rather than spdx-github repository) but which would be used by spdx-github to merge the old SPDX document with the new one.
 
 The old and new documents can already be merged without this feature through git merge.  This merge is automatically suggested to the user through the pull request created by spdx-github.  However, it is possible that the automatically created SPDX document may have some sections in a different order than the old version of the document, in which case git merge may work less well.
 
+## Project Links:
 
 This is the repository for this Google Summer of Code Project: https://github.com/spdx/spdx-github/
 
