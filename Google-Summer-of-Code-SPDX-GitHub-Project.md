@@ -12,7 +12,7 @@ The settings for SPDX-GitHub include allowing the user to choose whether or not 
 
 The primary scanner used by SPDX-GitHub is ScanCode.  Support has also been added for DoSOCSv2.  Further scanners can be added to SPDX-GitHub either through small changes to the source code and environment file, or by using the Web API to interface with SPDX-GitHub rather than changing SPDX-GitHub itself.  
 
-## Outstanding Issues: 
+## Known Issues: 
 
 The addition of SPDX-document-specific merge software which will be part of the spdx-tools repository (rather than spdx-github repository) but which would be used by spdx-github to merge the old SPDX document with the new one.
 
@@ -25,3 +25,7 @@ This is the repository for this Google Summer of Code Project: https://github.co
 This is the Readme with instructions on how to install and use SPDX-GitHub: https://github.com/spdx/spdx-github/blob/master/README.md
 
 These are the commits I have made for this Google Summer of Code Project: https://github.com/spdx/spdx-github/commits/master?author=abuhman
+
+This is the project architecture: https://github.com/spdx/spdx-github/wiki/Architecture
+
+These are the project use cases: https://github.com/spdx/spdx-github/wiki/Use-Cases 
