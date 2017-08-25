@@ -1,11 +1,9 @@
-This is a design for the completed software.  The current implementation may not have all features or may be implemented differently in some areas.
+This is a design for the completed software.  The current implementation may not have all features or may be implemented differently in some areas.  Detailed useage information is described in the [Readme](https://github.com/spdx/spdx-github/blob/master/README.md).
 
 # End User Configuration
 
 ## Webhooks
-An administrator for a repository can set up webhooks for the repository.  Supported webhooks will be:
-Push
-Release
+An administrator for a repository can set up webhooks for the repository.  Webhooks are supported for push and release notifications.
 A web server will receive the JSON payload from the webhook and download and scan the repository in response.
 
 ## Configuration File
@@ -14,6 +12,9 @@ Output SPDX File Name
 Which scanner to use
 Merge or replace SPDX files when webhook is triggered
 Output in tag-value or rdf format
+
+## Environment File
+The user will have a YAML environment file in their local instance of SPDX-GitHub.  This includes options related to pull requests, email notifications, the web API, and location for local storage of SPDX documents.
 
 # Scanner Integration
    SPDX GitHub calls a scanner using a subprocess.  The scanner must also be installed locally.  It can be configured to use the scanner of the user's preference.
@@ -25,7 +26,7 @@ Output in tag-value or rdf format
 # REST API
 ## Transaction Flow
 1. SPDX-GitHub receives a webhook notification.
-2.  SPDX-GitHub has a configuration setting telling it which scanner and where scans ought to be run.  The scanner may be on a different machine, so SPDX-GitHub makes an API call based on its settings for a scan.
+2. SPDX-GitHub has a configuration setting telling it which scanner and where scans ought to be run.  The scanner may be on a different machine, so SPDX-GitHub makes an API call based on its settings for a scan.
 3.  The remote machine responds with JSON, which includes the unique id to use for constructing future requests about this particular scan.
 4.  The remote machine downloads the zip file.  The file is unzipped if necessary and scanned based on API options. An SPDX file is created.
 5.  The scan may take a long time if the repo to scan is quite large.
@@ -89,7 +90,3 @@ The status is:
 An example of how failure could occur: the user specified in the configuration file to use a scanner that is not yet implemented.
 
 The configuration file specifies which scanner will be used.  The environment file specifies the location for each individual scanner, whether it be 'local' or a remote url.  SPDX-GitHub first checks the configuration file to see which scanner is desired, then the environment file to find out if the scanner is stored on the same machine or a remote one.  Then it either makes an API call or runs the scan on its own machine, as appropriate.
-
-Possible speed improvement from Uday:
-Preserve the file that will be downloaded and scanned on the remote machine.
-Hash the file, save the hash SHA1, scan the results and delete the file. This would produce results faster based on the hash.
